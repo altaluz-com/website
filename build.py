@@ -96,7 +96,7 @@ for lang, t in L.items():
     for p, (title, desc, body) in t["pages"].items():
         def a(q, label): return f'<a href="{fn(lang,q)}"' + (' aria-current="page"' if q == p else '') + f'>{label}</a>'
         (OUT / fn(lang, p)).write_text(f'''<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8"><script>if(location.protocol=="http:"&&location.hostname=="altaluz.com")location.replace("https://altaluz.com"+location.pathname+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url(lang,p)}"><link rel="alternate" hreflang="{lang}" href="{url(lang,p)}"><link rel="alternate" hreflang="{o}" href="{url(o,p)}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
